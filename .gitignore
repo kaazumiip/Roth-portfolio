@@ -1,0 +1,7 @@
+# Videos are hosted on Cloudinary
+*.mp4
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini

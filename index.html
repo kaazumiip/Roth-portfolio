@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hout Chanmonyroth Portfolio</title>
+  <link rel="icon" type="image/png" href="./assets/roth-logo.png?v=20261207a" />
+  <link rel="apple-touch-icon" href="./assets/roth-logo.png?v=20261207a" />
+  <meta name="description" content="Hout Chanmonyroth Portfolio — Vintage newspaper collage opening into a looping 35mm film strip with seamless zoom-in section pages." />
+
+  <!-- Condensed Retro Film Caption, Sharp Film-Noir Serif & Clean Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cinzel:wght@700;900&family=Montserrat:wght@800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prata&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css?v=20261220a" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <!-- Global Old Film Grain Video Overlay across Start, Film Strip, and Section Pages! -->
+  <video
+    id="globalFilmGrainVideo"
+    class="global-film-grain-video"
+    src="https://res.cloudinary.com/dubgdczhf/video/upload/v1797703317/old-film-overlay_an3eut.mp4"
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-hidden="true"
+  ></video>
+
+  <!-- Subtle Halftone & Warm Film Burn Light-Leak Flash Layer -->
+  <div class="film-halftone-grain" aria-hidden="true"></div>
+  <div id="lightLeakFlash" class="film-light-leak" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       1. CINEMATIC 3D FILM STRIP STAGE
+          - 20-frame base cycle (4 B-roll frames skipped between each section!)
+          - Clicking any section frame ZOOMS the 3D camera directly INSIDE that
+            film frame to seamlessly become a dedicated full-screen section page!
+       ====================================================================== -->
+  <main id="filmCinemaStage" class="film-cinema-stage">
+    <div id="filmCameraRig" class="film-camera-rig">
+      <!-- Out-of-focus Parallel Neighbor Film Strips -->
+      <div class="bg-film-strip bg-strip-left" id="bgStripLeft" aria-hidden="true"></div>
+      <div class="bg-film-strip bg-strip-right" id="bgStripRight" aria-hidden="true"></div>
+
+      <!-- Main Interactive Vertical 35mm Film Strip -->
+      <div id="mainFilmStrip" class="main-film-strip">
+        <div class="sprocket-rail left-rail" aria-hidden="true"></div>
+        <div id="filmFramesColumn" class="film-frames-column"></div>
+        <div class="sprocket-rail right-rail" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       2. WIDE BLANK SECTION PAGE (Ready for future content!)
+          Zooms in from the clicked film frame and dissolves into a clean blank page.
+          Scroll up anytime to zoom seamlessly back out to the 35mm film strip.
+       ====================================================================== -->
+  <section id="dedicatedSectionPage" class="dedicated-section-page" aria-hidden="true">
+    <button type="button" id="backToFilmReelBtn" class="section-close-cross" aria-label="Close section">✕</button>
+    <div class="section-page-scroll-wrap" id="sectionPageScrollWrap">
+      <div class="section-page-body" id="sectionPageBody"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. DIMMED 3D NEWSPAPER COLLAGE DOOR OVERLAY
+       ====================================================================== -->
+  <canvas id="worldCanvas" aria-label="3D Newspaper Collage Door"></canvas>
+
+  <!-- ======================================================================
+       4. START INTRODUCTION SCREEN
+       ====================================================================== -->
+  <section id="entryGate" class="entry-overlay">
+    <div class="entry-hero-minimal">
+      <div class="noir-poster-lockup">
+        <div class="noir-top-left">
+          <span class="noir-tiny">NOW</span>
+          <span class="noir-intro">WELCOME TO</span>
+        </div>
+
+        <div class="noir-tilted-stage">
+          <p class="noir-subtitle">A CREATIVE DEVELOPER PORTFOLIO</p>
+          <h1 class="noir-main-title">
+            <span class="noir-quote">“</span><span class="nowrap-name">HOUT CHANMONYROTH</span><span class="noir-quote">”</span>
+          </h1>
+        </div>
+
+        <div class="noir-credit-right">
+          <span class="noir-tiny">PORTFOLIO OF</span>
+          <span class="noir-producer">HOUT CHANMONYROTH</span>
+        </div>
+      </div>
+
+      <div id="tapToEnterBtn" class="scroll-cue-bare" role="button" tabindex="0" aria-label="Scroll to enter">
+        <span class="scroll-cue-label">SCROLL</span>
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-arrow"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. MINIMAL HUD BAR (Includes Cover + 4 Sections so you can scroll up
+          from ANY About Me frame or jump straight to Cover anytime!)
+       ====================================================================== -->
+  <div id="hud" class="hud-layer" aria-live="polite">
+    <button type="button" id="rothGlobalLogo" class="roth-global-logo" aria-label="Roth Portfolio Home">
+      <img src="./assets/roth-logo.png?v=20261207b" alt="ROTH Logo" />
+    </button>
+
+    <nav id="filmNavPills" class="hud-film-nav" aria-label="Jump to film frame">
+      <button type="button" class="film-nav-pill active" data-sec="0">About Me</button>
+      <button type="button" class="film-nav-pill" data-sec="1">Education</button>
+      <button type="button" class="film-nav-pill" data-sec="2">Projects</button>
+      <button type="button" class="film-nav-pill" data-sec="3">Contact</button>
+    </nav>
+
+    <div class="hud-progress-track">
+      <div id="hudProgressFill" class="hud-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Pixel-Exact FLIP Zoom Portal Element (Bridges Film Frame -> 100vw x 100vh Hero without a single seam!) -->
+  <div id="frameZoomPortal" class="frame-zoom-portal" aria-hidden="true">
+    <img id="frameZoomPortalImg" src="./assets/about-me-photo.jpg" alt="" />
+    <div class="portal-caption-match">
+      <h2 id="frameZoomPortalTitle">ABOUT ME</h2>
+    </div>
+  </div>
+
+  <script src="./data.js?v=20261220a"></script>
+  <script src="./app.js?v=20261220a"></script>
+</body>
+</html>
