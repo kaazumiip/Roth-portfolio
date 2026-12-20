@@ -163,6 +163,13 @@
           cancelAnimationFrame(pfxAnimId);
           pfxAnimId = null;
         }
+        if (aboutRafId) {
+          cancelAnimationFrame(aboutRafId);
+          aboutRafId = null;
+        }
+        aboutTargetProg = 0;
+        aboutSmoothProg = 0;
+        if (pageScrollWrap) pageScrollWrap.scrollTop = 0;
         isBurnTransitioning = false;
         pendingMelonIdx = null;
         currentMelonIdx = 0;
@@ -3130,58 +3137,7 @@ void main() {
             topOverscrollAccum = 0;
             zoomOutBackToReel();
           }
-        } else if (secId === "contact") {
-        pageBody.innerHTML = `
-          <div class="contact-page-stage" data-section="contact">
-            <div class="contact-page-inner">
-              <div class="contact-left">
-                <h2 class="contact-title">LET'S WORK<br /><span>TOGETHER</span></h2>
-                <p class="contact-sub">Open for software engineering, mobile &amp; web development, and creative interactive projects.</p>
-
-                <div class="contact-links">
-                  <a href="tel:077650853" class="contact-link-row">
-                    <span>PHONE</span>
-                    <strong>077 650 853 ↗</strong>
-                  </a>
-                  <a href="mailto:houtchanmonyroth7777@gmail.com" class="contact-link-row">
-                    <span>EMAIL</span>
-                    <strong>houtchanmonyroth7777@gmail.com ↗</strong>
-                  </a>
-                  <a href="https://github.com/kaazumiip" target="_blank" rel="noopener noreferrer" class="contact-link-row">
-                    <span>GITHUB</span>
-                    <strong>github.com/kaazumiip ↗</strong>
-                  </a>
-                </div>
-              </div>
-
-              <form class="contact-form-card" id="contactForm">
-                <label>
-                  <span>YOUR NAME</span>
-                  <input type="text" id="cfName" placeholder="Hout Chanmonyroth" required />
-                </label>
-                <label>
-                  <span>YOUR EMAIL</span>
-                  <input type="email" id="cfEmail" placeholder="you@example.com" required />
-                </label>
-                <label>
-                  <span>MESSAGE</span>
-                  <textarea id="cfMsg" rows="4" placeholder="Tell me about your project..." required></textarea>
-                </label>
-                <button type="submit" class="contact-submit-btn">SEND MESSAGE →</button>
-              </form>
-            </div>
-          </div>
-        `;
-        document.getElementById("contactForm")?.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const n = document.getElementById("cfName")?.value || "";
-          const em = document.getElementById("cfEmail")?.value || "";
-          const m = document.getElementById("cfMsg")?.value || "";
-          const subject = encodeURIComponent(`Portfolio Inquiry from ${n}`);
-          const body = encodeURIComponent(`From: ${n} (${em})\n\n${m}`);
-          window.location.href = `mailto:houtchanmonyroth7777@gmail.com?subject=${subject}&body=${body}`;
-        });
-      } else {
+        } else {
           topOverscrollAccum = 0;
         }
       },
@@ -3304,6 +3260,9 @@ void main() {
       () => {
         dedicatedPage.classList.add("active");
         dedicatedPage.setAttribute("aria-hidden", "false");
+        if (secId === "about") {
+          updateAboutChoreography(true);
+        }
       },
       null,
       0.24
@@ -3840,6 +3799,7 @@ void main() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    updateAboutChoreography(true);
   });
 
   // --------------------------------------------------------------------------
