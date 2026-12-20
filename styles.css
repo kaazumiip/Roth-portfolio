@@ -8248,9 +8248,10 @@ body.page-open .hud-layer .roth-global-logo {
   }
 
   .noir-main-title {
-    font-size: clamp(1.75rem, 8vw, 3rem) !important;
-    line-height: 1.05;
-    word-break: break-word;
+    font-size: clamp(1.35rem, 6.4vw, 2.5rem) !important;
+    line-height: 1.08;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
   }
 
   .nowrap-name {
@@ -8258,18 +8259,29 @@ body.page-open .hud-layer .roth-global-logo {
   }
 
   .noir-subtitle {
-    font-size: clamp(0.68rem, 2.8vw, 0.9rem) !important;
+    font-size: clamp(0.65rem, 2.6vw, 0.88rem) !important;
     letter-spacing: 0.14em;
   }
 
   .noir-top-left,
   .noir-credit-right {
     transform: none !important;
+    white-space: nowrap;
+  }
+
+  .noir-credit-right .noir-producer {
+    font-size: 0.72rem !important;
   }
 
   /* 2. 35MM FILM STRIP & HUD */
   .main-film-strip {
-    width: min(92vw, 380px) !important;
+    width: min(86vw, 330px) !important;
+  }
+
+  .hud-layer.on .hud-film-nav {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
   .hud-film-nav {
@@ -8310,24 +8322,28 @@ body.page-open .hud-layer .roth-global-logo {
   }
 
   .roth-portrait-mover {
-    height: 62% !important;
+    height: 58% !important;
+    max-width: 92vw !important;
+    margin-bottom: 0 !important;
   }
 
   .roth-cutout-img {
     max-width: 82vw !important;
+    object-position: bottom center !important;
   }
 
   .roth-intro-copy {
     left: 1rem !important;
     right: 1rem !important;
-    top: 18% !important;
+    top: 64px !important;
+    transform: none !important;
     max-width: calc(100vw - 2rem) !important;
     text-align: center;
   }
 
   .roth-hi-title {
-    font-size: clamp(1.85rem, 8.5vw, 2.75rem) !important;
-    line-height: 0.96 !important;
+    font-size: clamp(1.7rem, 7.8vw, 2.5rem) !important;
+    line-height: 0.98 !important;
   }
 
   .roth-hi-title span {
@@ -8335,29 +8351,110 @@ body.page-open .hud-layer .roth-global-logo {
   }
 
   .roth-intro-sub {
-    font-size: 0.82rem !important;
-    margin: 0.6rem auto 0 !important;
-    max-width: 32ch !important;
+    font-size: 0.8rem !important;
+    margin: 0.5rem auto 0 !important;
+    max-width: 34ch !important;
   }
 
-  /* Scrapbook Pinboard scaled so nothing overlaps or clips */
+  /* Scrapbook Pinboard: clean 2-col grid on mobile (zero overlap!) */
   .about-journey-scene {
-    padding: 0.75rem !important;
+    padding: 3.5rem 0.75rem 1rem !important;
+    align-items: center !important;
+    overflow-y: auto;
   }
 
   .journey-board-canvas {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
     width: 100% !important;
     max-width: 100% !important;
-    aspect-ratio: 1200 / 980 !important;
-    max-height: 82dvh !important;
-    transform: scale(0.92);
-    transform-origin: center center;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    transform: none !important;
   }
 
+  .journey-board-canvas .jb-card,
+  #jbCard1,
+  #jbCard2,
+  #jbCard3,
+  #jbCard4,
+  #jbCard5 {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+    padding: 0.65rem 0.7rem !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #jbCard5 {
+    grid-column: 1 / -1 !important;
+  }
+
+  .journey-yarn-svg,
+  .jb-doodles-svg,
+  .jb-pin,
   .jb-margin-note,
   .jb-corner-stamp,
   .jb-washi-tape {
     display: none !important;
+  }
+
+  /* Highlight Project: stack title + list + phone/web preview cleanly */
+  .hb1-container {
+    padding: 3.5rem 1rem 2rem !important;
+  }
+
+  .hb1-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+  }
+
+  .hb1-left,
+  .hb1-col,
+  .hb1-list-col {
+    position: relative !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.85rem !important;
+  }
+
+  .hb1-big-title {
+    position: relative !important;
+    margin: 0 0 0.5rem 0 !important;
+    font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  #melonProjectRows {
+    position: relative !important;
+    margin-top: 0 !important;
+  }
+
+  .hb1-showall {
+    position: relative !important;
+    margin-top: 0.5rem !important;
+    white-space: nowrap !important;
+  }
+
+  .hb1-peek,
+  #melonPeekFrame.hb1-peek__frame {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 260px !important;
+    margin: 0.5rem auto 0 !important;
   }
 
   /* About Me Projects Slide: stack 1-2 columns instead of cramped 3 */
@@ -8477,6 +8574,22 @@ body.page-open .hud-layer .roth-global-logo {
   /* 4. EDUCATION */
   .edu-slot-wordmark {
     font-size: clamp(2.1rem, 11vw, 3.8rem) !important;
+  }
+
+  .mag-folio-head,
+  .mag-page-bar {
+    gap: 0.45rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Projects 2-Edition Gate footer: prevent orphaned arrow */
+  .pnc-foot {
+    gap: 0.5rem !important;
+    font-size: 0.66rem !important;
+  }
+
+  .pnc-foot span {
+    white-space: nowrap !important;
   }
 
   .edu-page-inner {
