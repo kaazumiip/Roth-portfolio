@@ -8203,6 +8203,342 @@ body.page-open .hud-layer .roth-global-logo {
     right: 16px;
   }
   .roth-global-logo img {
-    height: 68px;
+    height: 60px;
+  }
+}
+
+/* ============================================================================
+   COMPREHENSIVE MOBILE & SMALL-PHONE RESPONSIVENESS (<= 768px & <= 420px)
+   Covers: Intro, 35mm Film Strip, About Me, Education, Projects, Contact
+   ============================================================================ */
+@media (max-width: 768px) {
+  html,
+  body,
+  .section-page-scroll-wrap,
+  .section-page-body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .section-close-cross {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  /* 1. INTRO SCREEN (#entryGate) */
+  .noir-poster-lockup {
+    width: 100%;
+    max-width: 100vw;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .noir-main-title {
+    font-size: clamp(1.75rem, 8vw, 3rem) !important;
+    line-height: 1.05;
+    word-break: break-word;
+  }
+
+  .nowrap-name {
+    white-space: normal !important;
+  }
+
+  .noir-subtitle {
+    font-size: clamp(0.68rem, 2.8vw, 0.9rem) !important;
+    letter-spacing: 0.14em;
+  }
+
+  .noir-top-left,
+  .noir-credit-right {
+    transform: none !important;
+  }
+
+  /* 2. 35MM FILM STRIP & HUD */
+  .main-film-strip {
+    width: min(92vw, 380px) !important;
+  }
+
+  .hud-film-nav {
+    top: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    max-width: calc(100vw - 20px);
+    padding: 4px 6px !important;
+    gap: 4px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hud-film-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .film-nav-pill {
+    padding: 6px 10px !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap;
+  }
+
+  /* 3. ABOUT ME — HERO, PINBOARD, HIGHLIGHT PROJECT & HIGHLIGHT MEDIA */
+  .about-pinned-viewport {
+    padding: 1rem;
+  }
+
+  .hb1,
+  .hb1-inner,
+  .hb1-grid {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hb1-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  #melonPeekFrame.hb1-peek__frame {
+    min-height: clamp(250px, 44vh, 380px);
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .peek-device-phone {
+    height: clamp(250px, 44vh, 360px) !important;
+    border-radius: 24px;
+    border-width: 4px;
+  }
+
+  .peek-device-screen {
+    width: 100% !important;
+    max-width: min(92vw, 460px) !important;
+    margin-left: 0 !important;
+    border-radius: 10px;
+    border-width: 3px;
+  }
+
+  .peek-device-duo .peek-device-screen {
+    width: 92% !important;
+    margin-left: 0 !important;
+    transform: translate(-3%, -4%);
+  }
+
+  .peek-device-phone-sub {
+    height: clamp(120px, 24vh, 180px) !important;
+    right: 2% !important;
+    bottom: -10% !important;
+    border-radius: 16px;
+    border-width: 3px;
+  }
+
+  /* Highlight Poster & Video Pinned Carousel */
+  .amp-sticky-stage {
+    padding: 3.5rem 1rem 1.5rem !important;
+  }
+
+  .amp-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.75rem;
+  }
+
+  .amp-nav-btn {
+    padding: 0.42rem 0.85rem;
+    font-size: 0.68rem;
+  }
+
+  .amp-sticky-stage .amp-slide-media {
+    height: clamp(210px, 42vh, 340px) !important;
+    width: 100%;
+  }
+
+  .amp-sticky-stage .amp-slide-video video {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 100% !important;
+  }
+
+  .amp-slide-duo {
+    gap: 0.65rem;
+  }
+
+  .amp-slide-duo img {
+    max-width: 47%;
+  }
+
+  .amp-slide-info {
+    padding: 0.85rem 0.25rem 0 !important;
+  }
+
+  .amp-slide-info h3 {
+    font-size: clamp(1.15rem, 5vw, 1.5rem) !important;
+  }
+
+  .amp-slide-info p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  /* 4. EDUCATION */
+  .edu-slot-wordmark {
+    font-size: clamp(2.1rem, 11vw, 3.8rem) !important;
+  }
+
+  .edu-page-inner {
+    padding: 3.5rem 1rem 3rem !important;
+  }
+
+  .edu-uni-card,
+  .edu-ielts-card,
+  .edu-certs-grid {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+
+  .edu-gpa-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* 5. PROJECTS — GATE, SOFTWARE & MULTIMEDIA */
+  .proj-gate-stage {
+    padding: 4rem 1rem 2.5rem !important;
+  }
+
+  .proj-gate-title {
+    font-size: clamp(1.75rem, 8.5vw, 2.8rem) !important;
+  }
+
+  .proj-gate-orbs {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+    width: 100%;
+  }
+
+  .sw-frame-trio {
+    gap: 0.45rem !important;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .sw-frame-trio img {
+    max-width: 31% !important;
+    height: auto !important;
+  }
+
+  .sw-frame-duo {
+    flex-direction: column !important;
+    gap: 0.85rem !important;
+  }
+
+  .sw-duo-main,
+  .sw-duo-mob {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .mm-video-grid,
+  .mm-poster-pair,
+  .mm-poster-trio,
+  .mm-flyer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .mm-poster-quad {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.85rem !important;
+  }
+
+  .mm-flyer-showcase {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .mm-flyer-scene,
+  .mm-flyer-scene-landscape {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 6. CONTACT */
+  .contact-page-stage {
+    padding: 4.25rem 1.15rem 3rem !important;
+  }
+
+  .contact-page-inner {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .contact-title {
+    font-size: clamp(2.1rem, 10vw, 3.2rem) !important;
+  }
+
+  .contact-link-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem !important;
+  }
+
+  .contact-link-row strong {
+    font-size: 0.88rem;
+    word-break: break-all;
+  }
+
+  .contact-form-card {
+    padding: 1.25rem !important;
+  }
+}
+
+/* Extra-small phones (320px - 420px: iPhone SE, Galaxy Mini, etc.) */
+@media (max-width: 420px) {
+  .roth-global-logo {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .roth-global-logo img {
+    height: 48px;
+  }
+
+  .film-nav-pill {
+    padding: 5px 8px !important;
+    font-size: 0.62rem !important;
+  }
+
+  .noir-main-title {
+    font-size: clamp(1.45rem, 7.6vw, 2.1rem) !important;
+  }
+
+  .peek-device-phone {
+    height: 220px !important;
+    border-radius: 20px;
+  }
+
+  .peek-device-phone-sub {
+    height: 108px !important;
+  }
+
+  .amp-sticky-stage .amp-slide-media {
+    height: clamp(180px, 36vh, 250px) !important;
+  }
+
+  .edu-slot-wordmark {
+    font-size: clamp(1.85rem, 10.5vw, 2.45rem) !important;
+  }
+
+  .mm-poster-quad {
+    grid-template-columns: 1fr !important;
+  }
+
+  .contact-title {
+    font-size: clamp(1.85rem, 10.5vw, 2.5rem) !important;
   }
 }
