@@ -8213,11 +8213,22 @@ body.page-open .hud-layer .roth-global-logo {
    ============================================================================ */
 @media (max-width: 768px) {
   html,
-  body,
-  .section-page-scroll-wrap,
+  body {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  /* CRITICAL: Never use overflow-x: hidden on sticky ancestors, or position:sticky breaks! */
+  .section-page-scroll-wrap {
+    max-width: 100vw;
+    overflow-y: auto;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .section-page-body {
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .section-close-cross {
@@ -8284,14 +8295,19 @@ body.page-open .hud-layer .roth-global-logo {
 
   /* 3. ABOUT ME — HERO, PINBOARD, HIGHLIGHT PROJECT & HIGHLIGHT MEDIA */
   .about-pinned-viewport {
-    padding: 1rem;
+    padding: 0;
+    height: 100dvh;
+  }
+
+  .roth-poster-stage {
+    padding: 0 0.75rem;
   }
 
   .hb1,
   .hb1-inner,
   .hb1-grid {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .hb1-grid {
