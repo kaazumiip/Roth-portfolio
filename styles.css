@@ -8303,6 +8303,81 @@ body.page-open .hud-layer .roth-global-logo {
     padding: 0 0.75rem;
   }
 
+  /* Hero portrait & intro copy scaled cleanly for narrow phones */
+  .floating-paper {
+    max-width: 92px !important;
+    max-height: 112px !important;
+  }
+
+  .roth-portrait-mover {
+    height: 62% !important;
+  }
+
+  .roth-cutout-img {
+    max-width: 82vw !important;
+  }
+
+  .roth-intro-copy {
+    left: 1rem !important;
+    right: 1rem !important;
+    top: 18% !important;
+    max-width: calc(100vw - 2rem) !important;
+    text-align: center;
+  }
+
+  .roth-hi-title {
+    font-size: clamp(1.85rem, 8.5vw, 2.75rem) !important;
+    line-height: 0.96 !important;
+  }
+
+  .roth-hi-title span {
+    -webkit-text-stroke: 1.5px #ffffff;
+  }
+
+  .roth-intro-sub {
+    font-size: 0.82rem !important;
+    margin: 0.6rem auto 0 !important;
+    max-width: 32ch !important;
+  }
+
+  /* Scrapbook Pinboard scaled so nothing overlaps or clips */
+  .about-journey-scene {
+    padding: 0.75rem !important;
+  }
+
+  .journey-board-canvas {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 1200 / 980 !important;
+    max-height: 82dvh !important;
+    transform: scale(0.92);
+    transform-origin: center center;
+  }
+
+  .jb-margin-note,
+  .jb-corner-stamp,
+  .jb-washi-tape {
+    display: none !important;
+  }
+
+  /* About Me Projects Slide: stack 1-2 columns instead of cramped 3 */
+  .about-projects-slide {
+    padding: 3.5rem 1rem 1.5rem !important;
+  }
+
+  .projects-slide-title {
+    font-size: clamp(1.6rem, 7vw, 2.4rem) !important;
+  }
+
+  .projects-slide-sub {
+    font-size: 0.8rem !important;
+  }
+
+  .projects-gh-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.7rem !important;
+  }
+
   .hb1,
   .hb1-inner,
   .hb1-grid {
