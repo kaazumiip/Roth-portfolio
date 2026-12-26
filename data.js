@@ -18,7 +18,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
 
-  // 4 Muted, Low-Saturation Editorial 35mm Film Strip Frames
+  // 5 Editorial 35mm Film Strip Frames
   filmFrames: [
     {
       id: "about",
@@ -27,20 +27,26 @@ window.PORTFOLIO_DATA = {
       photo: "./assets/about-me-photo.jpg"
     },
     {
-      id: "education",
+      id: "experience",
       frameNo: "02A",
+      title: "WORK EXPERIENCE",
+      photo: "./assets/experience-poster.jpg?v=20261226b"
+    },
+    {
+      id: "education",
+      frameNo: "03A",
       title: "EDUCATION",
       photo: "./assets/limkokwing-education.jpg?v=20261130a"
     },
     {
       id: "projects",
-      frameNo: "03A",
+      frameNo: "04A",
       title: "PROJECTS",
       photo: "./assets/projects-poster.jpg?v=20261202ac"
     },
     {
       id: "contact",
-      frameNo: "04A",
+      frameNo: "05A",
       title: "CONTACT",
       photo: "./assets/contact-poster.jpg?v=20261202ab"
     }

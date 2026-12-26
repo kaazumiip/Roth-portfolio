@@ -50,6 +50,7 @@
   //    (5 frames per section = 1 Section Frame + 4 Intermediate B-Roll Frames!)
   // --------------------------------------------------------------------------
   const FRAMES_PER_SECTION = 5; // Jumps +5 frames = skips 4 B-roll frames!
+  const NUM_SECTIONS = 5;
   const BASE_CYCLE = [
     // SECTION 0: ABOUT ME (Index 0) + 4 B-Roll Frames [1, 2, 3, 4]
     { isSection: true, secIdx: 0, id: "about", code: "01A", title: "ABOUT ME", photo: "./assets/about-me-photo.jpg" },
@@ -58,26 +59,33 @@
     { isSection: false, code: "01D", stamp: "ARCHIVE SHEET", photo: "./assets/newspaper-3.jpg" },
     { isSection: false, code: "01E", stamp: "KODAK 400TX", photo: "./assets/newspaper-2.jpg" },
 
-    // SECTION 1: EDUCATION (Index 5) + 4 B-Roll Frames [6, 7, 8, 9]
-    { isSection: true, secIdx: 1, id: "education", code: "02A", title: "EDUCATION", photo: "./assets/limkokwing-education.jpg?v=20261130a" },
-    { isSection: false, code: "02B", stamp: "LIBRARY ARCHIVE", photo: "./assets/film-education.jpg" },
-    { isSection: false, code: "02C", stamp: "LECTURE NOTES", photo: "./assets/newspaper-1.jpg" },
-    { isSection: false, code: "02D", stamp: "SYSTEMS RESEARCH", photo: "./assets/newspaper-3.jpg" },
-    { isSection: false, code: "02E", stamp: "FELLOWSHIP REEL", photo: "./assets/newspaper-2.jpg" },
+    // SECTION 1: WORK EXPERIENCE (Index 5) + 4 B-Roll Frames [6, 7, 8, 9]
+    { isSection: true, secIdx: 1, id: "experience", code: "02A", title: "WORK EXPERIENCE", photo: "./assets/experience-poster.jpg?v=20261226b" },
+    { isSection: false, code: "02B", stamp: "OPERATIONS LOG", photo: "./assets/newspaper-2.jpg" },
+    { isSection: false, code: "02C", stamp: "TRANSIT TELEMETRY", photo: "./assets/newspaper-1.jpg" },
+    { isSection: false, code: "02D", stamp: "QUALITY REPORT", photo: "./assets/newspaper-3.jpg" },
+    { isSection: false, code: "02E", stamp: "FIELD ARCHIVE", photo: "./assets/newspaper-2.jpg" },
 
-    // SECTION 2: PROJECTS (Index 10) + 4 B-Roll Frames [11, 12, 13, 14]
-    { isSection: true, secIdx: 2, id: "projects", code: "03A", title: "PROJECTS", photo: "./assets/projects-poster.jpg?v=20261202ad" },
-    { isSection: false, code: "03B", stamp: "PROTOTYPE LAB", photo: "./assets/film-projects.jpg" },
-    { isSection: false, code: "03C", stamp: "WIREFRAME SHEET", photo: "./assets/newspaper-2.jpg" },
-    { isSection: false, code: "03D", stamp: "ARCHITECTURE", photo: "./assets/newspaper-1.jpg" },
-    { isSection: false, code: "03E", stamp: "BUILD TELEMETRY", photo: "./assets/newspaper-3.jpg" },
+    // SECTION 2: EDUCATION (Index 10) + 4 B-Roll Frames [11, 12, 13, 14]
+    { isSection: true, secIdx: 2, id: "education", code: "03A", title: "EDUCATION", photo: "./assets/limkokwing-education.jpg?v=20261130a" },
+    { isSection: false, code: "03B", stamp: "LIBRARY ARCHIVE", photo: "./assets/film-education.jpg" },
+    { isSection: false, code: "03C", stamp: "LECTURE NOTES", photo: "./assets/newspaper-1.jpg" },
+    { isSection: false, code: "03D", stamp: "SYSTEMS RESEARCH", photo: "./assets/newspaper-3.jpg" },
+    { isSection: false, code: "03E", stamp: "FELLOWSHIP REEL", photo: "./assets/newspaper-2.jpg" },
 
-    // SECTION 3: CONTACT (Index 15) + 4 B-Roll Frames [16, 17, 18, 19]
-    { isSection: true, secIdx: 3, id: "contact", code: "04A", title: "CONTACT", photo: "./assets/contact-poster.jpg?v=20261202ad" },
-    { isSection: false, code: "04B", stamp: "DIRECT LINE", photo: "./assets/newspaper-1.jpg" },
-    { isSection: false, code: "04C", stamp: "PHNOM PENH", photo: "./assets/newspaper-2.jpg" },
-    { isSection: false, code: "04D", stamp: "OPEN TO WORK", photo: "./assets/newspaper-3.jpg" },
-    { isSection: false, code: "04E", stamp: "LOOP TO 01A", photo: "./assets/newspaper-1.jpg" }
+    // SECTION 3: PROJECTS (Index 15) + 4 B-Roll Frames [16, 17, 18, 19]
+    { isSection: true, secIdx: 3, id: "projects", code: "04A", title: "PROJECTS", photo: "./assets/projects-poster.jpg?v=20261202ad" },
+    { isSection: false, code: "04B", stamp: "PROTOTYPE LAB", photo: "./assets/film-projects.jpg" },
+    { isSection: false, code: "04C", stamp: "WIREFRAME SHEET", photo: "./assets/newspaper-2.jpg" },
+    { isSection: false, code: "04D", stamp: "ARCHITECTURE", photo: "./assets/newspaper-1.jpg" },
+    { isSection: false, code: "04E", stamp: "BUILD TELEMETRY", photo: "./assets/newspaper-3.jpg" },
+
+    // SECTION 4: CONTACT (Index 20) + 4 B-Roll Frames [21, 22, 23, 24]
+    { isSection: true, secIdx: 4, id: "contact", code: "05A", title: "CONTACT", photo: "./assets/contact-poster.jpg?v=20261202ad" },
+    { isSection: false, code: "05B", stamp: "DIRECT LINE", photo: "./assets/newspaper-1.jpg" },
+    { isSection: false, code: "05C", stamp: "PHNOM PENH", photo: "./assets/newspaper-2.jpg" },
+    { isSection: false, code: "05D", stamp: "OPEN TO WORK", photo: "./assets/newspaper-3.jpg" },
+    { isSection: false, code: "05E", stamp: "LOOP TO 01A", photo: "./assets/newspaper-1.jpg" }
   ];
 
   const CYCLE_LEN = BASE_CYCLE.length; // 20 frames per cycle!
@@ -611,10 +619,6 @@
             <div class="awe-inner">
               <header class="awe-head">
                 <h2 class="hb1-big-title">Work Experience</h2>
-                <span class="awe-live-pill">
-                  <span class="awe-live-dot" aria-hidden="true"></span>
-                  CURRENTLY ACTIVE
-                </span>
               </header>
 
               <article class="awe-card">
@@ -756,6 +760,69 @@
           updateAboutChoreography(true);
           initAboutMediaParallax();
         });
+      } else if (secId === "experience") {
+        pageBody.innerHTML = `
+          <div class="exp-page-stage" data-section="experience">
+            <div class="edu-news-bg" aria-hidden="true">
+              <img class="edu-clip edu-clip-1" src="./assets/newspaper-1.jpg" alt="" />
+              <img class="edu-clip edu-clip-2" src="./assets/newspaper-2.jpg" alt="" />
+              <img class="edu-clip edu-clip-3" src="./assets/newspaper-3.jpg" alt="" />
+              <img class="edu-clip edu-clip-4" src="./assets/newspaper-2.jpg" alt="" />
+              <img class="edu-clip edu-clip-6" src="./assets/newspaper-1.jpg" alt="" />
+              <img class="edu-clip edu-clip-8" src="./assets/newspaper-3.jpg" alt="" />
+            </div>
+
+            <div class="exp-page-inner">
+              <header class="exp-page-header">
+                <span class="exp-page-kicker">CAREER &amp; INDUSTRY RECORD</span>
+                <h2 class="exp-page-title">Work Experience</h2>
+                <p class="exp-page-sub">Hands-on operational data analysis, service quality monitoring, and daily reporting in global logistics.</p>
+              </header>
+
+              <article class="awe-card exp-featured-card">
+                <div class="awe-card-accent" aria-hidden="true"></div>
+                <div class="awe-card-grid">
+                  <div class="awe-brand-col">
+                    <div class="awe-dhl-badge" aria-label="DHL">
+                      <span class="awe-dhl-stripes" aria-hidden="true"></span>
+                      <span class="awe-dhl-word">DHL</span>
+                      <span class="awe-dhl-stripes" aria-hidden="true"></span>
+                    </div>
+                    <div class="awe-meta-block">
+                      <span class="awe-period">DEC 2026 — ONGOING</span>
+                      <span class="awe-location">Phnom Penh, Cambodia · Internship</span>
+                    </div>
+                  </div>
+
+                  <div class="awe-content-col">
+                    <div class="awe-role-head">
+                      <h3 class="awe-role-title">Operations &amp; Service Quality Intern</h3>
+                      <span class="awe-company-sub">DHL · Logistics &amp; Shipment Operations</span>
+                    </div>
+
+                    <ul class="awe-bullets">
+                      <li>
+                        <span class="awe-bullet-num">01</span>
+                        <p>Analyze daily shipment and transit time data to monitor service quality and operational performance through existing technology.</p>
+                      </li>
+                      <li>
+                        <span class="awe-bullet-num">02</span>
+                        <p>Clean and organize raw operational data into accurate daily summary reports for the team.</p>
+                      </li>
+                    </ul>
+
+                    <div class="awe-tags" aria-label="Key Focus Areas">
+                      <span>Shipment &amp; Transit Analytics</span>
+                      <span>Service Quality Monitoring</span>
+                      <span>Data Cleaning</span>
+                      <span>Daily Summary Reporting</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        `;
       } else if (secId === "education") {
         pageBody.innerHTML = `
           <div class="edu-page-stage mag-vertical-book" data-section="education">
@@ -3229,17 +3296,17 @@ void main() {
   function zoomIntoSectionPage(secId, clickedSecIdx) {
     if (isZoomTransitioning || isPageOpen) return;
 
-    const curModSec = ((unboundedStep % 4) + 4) % 4;
+    const curModSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     if (clickedSecIdx !== undefined && clickedSecIdx !== curModSec) {
       let diff = clickedSecIdx - curModSec;
-      if (diff > 2) diff -= 4;
-      if (diff < -2) diff += 4;
+      if (diff > Math.floor(NUM_SECTIONS / 2)) diff -= NUM_SECTIONS;
+      if (diff < -Math.floor(NUM_SECTIONS / 2)) diff += NUM_SECTIONS;
       unboundedStep += diff;
       animReelState.rawFrame = unboundedStep * FRAMES_PER_SECTION;
       syncActiveSectionUI();
     }
 
-    const activeModSec = ((unboundedStep % 4) + 4) % 4;
+    const activeModSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     const frameMeta = DATA.filmFrames[activeModSec] || DATA.filmFrames[0];
     activeOpenFrameEl = getCenteredSectionFrameEl(activeModSec);
     const imgEl = activeOpenFrameEl?.querySelector(".cinema-frame-img") || activeOpenFrameEl;
@@ -3340,7 +3407,7 @@ void main() {
     playSingleClick();
 
     // Temporarily reset film strip scale to 1 cleanly behind the scenes to measure exact target frame rect!
-    const activeModSec = ((unboundedStep % 4) + 4) % 4;
+    const activeModSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     const frameMeta = DATA.filmFrames[activeModSec] || DATA.filmFrames[0];
 
     // Activate portal at 100vw x 100vh, fade it in smoothly as the blank page fades out, and shrink back into the film strip!
@@ -3653,7 +3720,7 @@ void main() {
   }
 
   function syncActiveSectionUI() {
-    const modSec = ((unboundedStep % 4) + 4) % 4;
+    const modSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     document
       .querySelectorAll(".cinema-film-frame.section-frame")
       .forEach((el) => {
@@ -3714,7 +3781,7 @@ void main() {
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (Math.abs(delta) < 6) return;
 
-      const currentModSec = ((unboundedStep % 4) + 4) % 4;
+      const currentModSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
 
       // Key Fix: Whenever you are on ABOUT ME (`currentModSec === 0`) — even after looping! —
       // scrolling UP immediately closes the newspaper door back to the Beginning Intro!
@@ -3761,7 +3828,7 @@ void main() {
       const dy = touchStartY - e.touches[0].clientY;
       touchStartY = e.touches[0].clientY;
 
-      const currentModSec = ((unboundedStep % 4) + 4) % 4;
+      const currentModSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
       if (introAndDoorTarget < 1 || (dy < 0 && currentModSec === 0 && !isReelTweening)) {
         if (unboundedStep !== 0 && introAndDoorTarget >= 1) {
           unboundedStep = 0;
@@ -3783,7 +3850,7 @@ void main() {
     }
     if (isPageOpen || isZoomTransitioning) return;
 
-    const currentModSec = ((unboundedStep % 4) + 4) % 4;
+    const currentModSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       if (introAndDoorTarget < 1) introAndDoorTarget = Math.min(1, introAndDoorTarget + 0.22);
       else if (!isReelTweening) stepReelBy(1);
@@ -3844,9 +3911,9 @@ void main() {
     if (!btn || isReelTweening) return;
     const targetSec = parseInt(btn.getAttribute("data-sec") || "0", 10);
     introAndDoorTarget = 1;
-    const curSec = ((unboundedStep % 4) + 4) % 4;
+    const curSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     let diff = targetSec - curSec;
-    if (diff < 0) diff += 4;
+    if (diff < 0) diff += NUM_SECTIONS;
     if (diff > 0) stepReelBy(diff);
   });
 
@@ -3951,9 +4018,9 @@ void main() {
       }
     }
 
-    const modSec = ((unboundedStep % 4) + 4) % 4;
+    const modSec = ((unboundedStep % NUM_SECTIONS) + NUM_SECTIONS) % NUM_SECTIONS;
     const totalPct =
-      introAndDoorSmooth * 0.35 + (doorP > 0.9 ? ((modSec + 1) / 4) * 0.65 : 0);
+      introAndDoorSmooth * 0.35 + (doorP > 0.9 ? ((modSec + 1) / NUM_SECTIONS) * 0.65 : 0);
     if (hudProgressFill) {
       hudProgressFill.style.width = `${(totalPct * 100).toFixed(1)}%`;
     }

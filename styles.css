@@ -9016,3 +9016,73 @@ body.page-open .hud-layer .roth-global-logo {
     padding: 0.28rem 0.6rem;
   }
 }
+
+/* ============================================================================
+   DEDICATED WORK EXPERIENCE SECTION PAGE (secId === "experience")
+   ============================================================================ */
+.exp-page-stage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #ebe2d2;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 252, 244, 0.6) 0%, rgba(210, 196, 174, 0.38) 100%);
+  padding: clamp(4.5rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 4rem) 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.exp-page-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.exp-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.exp-page-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #b81818;
+  text-transform: uppercase;
+}
+
+.exp-page-title {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: #161413;
+}
+
+.exp-page-sub {
+  margin: 0;
+  max-width: 56ch;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(0.94rem, 1.15vw, 1.08rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(22, 20, 19, 0.74);
+}
+
+.exp-featured-card {
+  box-shadow:
+    0 28px 60px rgba(18, 14, 10, 0.14),
+    0 6px 18px rgba(18, 14, 10, 0.06);
+}
