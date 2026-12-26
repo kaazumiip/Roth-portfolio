@@ -62,7 +62,7 @@ window.PORTFOLIO_DATA = {
       "Specialized in Flutter, React Native, Next.js & Three.js",
       "Focused on 60–120fps tactile UI & offline-first reliability"
     ],
-    skills: ["Flutter / Dart", "React Native", "TypeScript", "Next.js", "Three.js / WebGL", "Node.js & PostgreSQL"]
+    skills: ["C# / .NET", "Flutter / Dart", "JavaScript / TypeScript", "Python", "Java & C++", "SQL & PostgreSQL"]
   },
 
   education: [

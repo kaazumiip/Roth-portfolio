@@ -352,6 +352,10 @@
                         <span>JavaScript</span>
                       </div>
                       <div class="stack-logo-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" />
+                        <span>TypeScript</span>
+                      </div>
+                      <div class="stack-logo-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
                         <span>HTML5</span>
                       </div>
@@ -366,9 +370,17 @@
                   <article class="jb-card jb-stack-panel" id="jbCard2" style="--cx: 80%; --cy: 22%; --rot: 1.5deg;">
                     <div class="stack-panel-head">
                       <span class="stack-panel-num">02</span>
-                      <h4>BACKEND</h4>
+                      <h4>BACKEND &amp; LANGUAGES</h4>
                     </div>
                     <div class="stack-logo-grid">
+                      <div class="stack-logo-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="C#" />
+                        <span>C#</span>
+                      </div>
+                      <div class="stack-logo-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET" />
+                        <span>.NET</span>
+                      </div>
                       <div class="stack-logo-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" />
                         <span>Python</span>
@@ -462,6 +474,14 @@
                       <div class="stack-logo-item">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="Postman" />
                         <span>Postman</span>
+                      </div>
+                      <div class="stack-logo-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg" alt="Unity" />
+                        <span>Unity</span>
+                      </div>
+                      <div class="stack-logo-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg" alt="Blender" />
+                        <span>Blender</span>
                       </div>
                     </div>
                   </article>
