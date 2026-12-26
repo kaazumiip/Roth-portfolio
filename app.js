@@ -606,6 +606,61 @@
             </div>
           </div>
 
+          <!-- SECTION 03B: WORK EXPERIENCE (DHL INTERNSHIP — DEC 2026 – ONGOING) -->
+          <section class="about-work-exp" id="aboutWorkExperience" aria-label="Work Experience">
+            <div class="awe-inner">
+              <header class="awe-head">
+                <h2 class="hb1-big-title">Work Experience</h2>
+                <span class="awe-live-pill">
+                  <span class="awe-live-dot" aria-hidden="true"></span>
+                  CURRENTLY ACTIVE
+                </span>
+              </header>
+
+              <article class="awe-card">
+                <div class="awe-card-accent" aria-hidden="true"></div>
+                <div class="awe-card-grid">
+                  <div class="awe-brand-col">
+                    <div class="awe-dhl-badge" aria-label="DHL">
+                      <span class="awe-dhl-stripes" aria-hidden="true"></span>
+                      <span class="awe-dhl-word">DHL</span>
+                      <span class="awe-dhl-stripes" aria-hidden="true"></span>
+                    </div>
+                    <div class="awe-meta-block">
+                      <span class="awe-period">DEC 2026 — ONGOING</span>
+                      <span class="awe-location">Phnom Penh, Cambodia · Internship</span>
+                    </div>
+                  </div>
+
+                  <div class="awe-content-col">
+                    <div class="awe-role-head">
+                      <h3 class="awe-role-title">Operations &amp; Service Quality Intern</h3>
+                      <span class="awe-company-sub">DHL · Logistics &amp; Shipment Operations</span>
+                    </div>
+
+                    <ul class="awe-bullets">
+                      <li>
+                        <span class="awe-bullet-num">01</span>
+                        <p>Analyze daily shipment and transit time data to monitor service quality and operational performance through existing technology.</p>
+                      </li>
+                      <li>
+                        <span class="awe-bullet-num">02</span>
+                        <p>Clean and organize raw operational data into accurate daily summary reports for the team.</p>
+                      </li>
+                    </ul>
+
+                    <div class="awe-tags" aria-label="Key Focus Areas">
+                      <span>Shipment &amp; Transit Analytics</span>
+                      <span>Service Quality Monitoring</span>
+                      <span>Data Cleaning</span>
+                      <span>Daily Summary Reporting</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
           <!-- SECTION 04: HIGHLIGHT POSTER & VIDEO (SCROLL-DRIVEN 3D POP-OUT CAROUSEL) -->
           <section class="about-media-parallax" id="aboutMediaParallax" aria-label="Highlight Poster and Video">
             <div class="amp-sticky-stage">

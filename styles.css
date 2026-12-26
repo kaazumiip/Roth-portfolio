@@ -8752,3 +8752,267 @@ body.page-open .hud-layer .roth-global-logo {
     font-size: clamp(1.85rem, 10.5vw, 2.5rem) !important;
   }
 }
+
+/* ============================================================================
+   ABOUT ME — WORK EXPERIENCE (DHL INTERNSHIP · DEC 2026 – ONGOING)
+   ============================================================================ */
+.about-work-exp {
+  width: 100%;
+  background: var(--paper-card, #f5f5f2);
+  color: #161413;
+  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 4rem) clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid rgba(22, 20, 19, 0.12);
+  box-sizing: border-box;
+}
+
+.awe-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.awe-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(22, 20, 19, 0.16);
+}
+
+.awe-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(212, 5, 17, 0.08);
+  border: 1px solid rgba(212, 5, 17, 0.28);
+  color: #b81818;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.awe-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d40511;
+  box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.22);
+  animation: awePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes awePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
+}
+
+.awe-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(22, 20, 19, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(18, 14, 10, 0.07);
+}
+
+.awe-card-accent {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #ffcc00 0%, #ffcc00 72%, #d40511 72%, #d40511 100%);
+}
+
+.awe-card-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.awe-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-right: 1.5rem;
+  border-right: 1px dashed rgba(22, 20, 19, 0.18);
+}
+
+.awe-dhl-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  background: #ffcc00;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(22, 20, 19, 0.14);
+  box-shadow: 0 6px 16px rgba(212, 5, 17, 0.12);
+}
+
+.awe-dhl-word {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #d40511;
+}
+
+.awe-dhl-stripes {
+  width: 14px;
+  height: 12px;
+  background: repeating-linear-gradient(
+    180deg,
+    #d40511 0px,
+    #d40511 2.5px,
+    transparent 2.5px,
+    transparent 5px
+  );
+  transform: skewX(-18deg);
+}
+
+.awe-meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.awe-period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #b81818;
+}
+
+.awe-location {
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(22, 20, 19, 0.66);
+}
+
+.awe-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.awe-role-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.awe-role-title {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #161413;
+}
+
+.awe-company-sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(22, 20, 19, 0.6);
+}
+
+.awe-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.awe-bullets li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(235, 226, 210, 0.32);
+  border: 1px solid rgba(22, 20, 19, 0.08);
+}
+
+.awe-bullet-num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #b81818;
+}
+
+.awe-bullets li p {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(0.9rem, 1.08vw, 1rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: #201c19;
+}
+
+.awe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.awe-tags span {
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: #f5f5f2;
+  border: 1px solid rgba(22, 20, 19, 0.15);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(22, 20, 19, 0.78);
+}
+
+@media (max-width: 768px) {
+  .awe-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .awe-brand-col {
+    padding-right: 0;
+    padding-bottom: 1rem;
+    border-right: none;
+    border-bottom: 1px dashed rgba(22, 20, 19, 0.18);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .awe-bullets li {
+    grid-template-columns: 26px minmax(0, 1fr);
+    padding: 0.75rem 0.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .awe-dhl-word {
+    font-size: 1.35rem;
+  }
+
+  .awe-tags span {
+    font-size: 0.64rem;
+    padding: 0.28rem 0.6rem;
+  }
+}
